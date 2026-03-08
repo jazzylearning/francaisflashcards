@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🃏 Wörterkärtchen-Trainer — Französisch ↔ Deutsch</title>
+    <style>
+        :root {
+            --primary: #002395;
+            --primary-light: #0055A4;
+            --secondary: #ED2939;
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --warning: #f59e0b;
+            --warning-bg: #fef3c7;
+            --info: #3b82f6;
+            --info-bg: #dbeafe;
+            --border: #e5e7eb;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        header h1 { font-size: 1.6rem; letter-spacing: -0.5px; }
+        header p { opacity: 0.85; font-size: 0.9rem; margin-top: 0.2rem; }
+
+        /* ===== LAYOUT ===== */
+        .app {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 0.3rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            gap: 0.3rem;
+        }
+        .tab {
+            flex: 1;
+            padding: 0.7rem 0.5rem;
+            text-align: center;
+            border: none;
+            background: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.25s;
+        }
+        .tab:hover { background: var(--bg); }
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeUp 0.3s ease; }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ===== CARD COMPONENT ===== */
+        .panel {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .panel h2 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ===== FORM ===== */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 0.8rem;
+            align-items: end;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,35,149,0.1);
+            outline: none;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 0.65rem 1.2rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+        .btn:active { transform: translateY(0); }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-info { background: var(--info); color: white; }
+        .btn-ghost {
+            background: none;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+        .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.82rem; }
+        .btn-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        /* ===== DIRECTION SELECTOR ===== */
+        .direction-bar {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+            background: var(--bg);
+            padding: 0.3rem;
+            border-radius: var(--radius-sm);
+        }
+        .dir-btn {
+            flex: 1;
+            padding: 0.55rem 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            background: none;
+            color: var(--text-light);
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .dir-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ===== MODE SELECTOR ===== */
+        .mode-bar {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1.2rem;
+            background: var(--bg);
+            padding: 0.3rem;
+            border-radius: var(--radius-sm);
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 0.6rem 0.8rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+            background: none;
+            color: var(--text-light);
+            transition: all 0.2s;
+            text-align: center;
+            line-height: 1.3;
+        }
+        .mode-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        .mode-btn .mode-count {
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* ===== STATS ===== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 0.8rem 0.5rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+        }
+        .stat-box .num {
+            display: block;
+            font-size: 1.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .stat-box .lbl {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-box.green { background: var(--success-bg); }
+        .stat-box.green .num { color: var(--success); }
+        .stat-box.red { background: var(--danger-bg); }
+        .stat-box.red .num { color: var(--danger); }
+        .stat-box.blue { background: var(--info-bg); }
+        .stat-box.blue .num { color: var(--info); }
+        .stat-box.yellow { background: var(--warning-bg); }
+        .stat-box.yellow .num { color: var(--warning); }
+
+        /* ===== PROGRESS ===== */
+        .progress-track {
+            background: #e5e7eb;
+            border-radius: 20px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, var(--success), #34d399);
+            transition: width 0.5s ease;
+        }
+        .progress-text {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+        }
+
+        /* ===== FLASHCARD ===== */
+        .fc-wrapper {
+            perspective: 1200px;
+            margin: 1.5rem auto;
+            max-width: 480px;
+        }
+        .fc {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fc.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+        }
+        .fc-front {
+            background: linear-gradient(145deg, #002395, #0055A4);
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,35,149,0.25);
+        }
+        .fc-back {
+            background: linear-gradient(145deg, #ED2939, #c0392b);
+            color: white;
+            transform: rotateY(180deg);
+            box-shadow: 0 8px 32px rgba(237,41,57,0.25);
+        }
+        .fc-flag { font-size: 0.85rem; opacity: 0.8; margin-bottom: 0.5rem; font-weight: 600; }
+        .fc-word { font-size: 2rem; font-weight: 700; line-height: 1.3; }
+        .fc-hint { font-size: 0.8rem; opacity: 0.7; margin-top: 1rem; }
+        .fc-level {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.2);
+            font-weight: 600;
+        }
+        .fc-counter {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* ===== FC BUTTONS ===== */
+        .fc-actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+        .fc-actions .btn { min-width: 100px; justify-content: center; }
+
+        .fc-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        /* ===== MASTERY BADGE ===== */
+        .mastery-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+        }
+        .mastery-0 { background: #fee2e2; color: #dc2626; }
+        .mastery-1 { background: #fef3c7; color: #d97706; }
+        .mastery-2 { background: #dbeafe; color: #2563eb; }
+        .mastery-3 { background: #d1fae5; color: #059669; }
+
+        /* ===== CARD LIST ===== */
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .search-input {
+            padding: 0.55rem 0.9rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            width: 100%;
+            margin-bottom: 0.8rem;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: var(--primary); outline: none; }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto auto;
+            gap: 0.8rem;
+            align-items: center;
+            padding: 0.7rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            transition: background 0.15s;
+        }
+        .card-row:hover { background: #f8fafc; }
+        .card-row:last-child { border-bottom: none; }
+        .card-fr { font-weight: 700; color: var(--primary); }
+        .card-de { color: var(--text); }
+        .card-row .btn-sm { padding: 0.3rem 0.6rem; }
+
+        /* ===== COMPLETION SCREEN ===== */
+        .completion {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+        .completion .emoji { font-size: 4rem; margin-bottom: 1rem; }
+        .completion h3 { font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--success); }
+        .completion p { color: var(--text-light); margin-bottom: 1.5rem; }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-light);
+        }
+        .empty-state .emoji { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .toast {
+            padding: 0.7rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+            animation: toastIn 0.3s ease;
+            white-space: nowrap;
+        }
+        .toast.success { background: var(--success); color: white; }
+        .toast.warning { background: var(--warning); color: #333; }
+        .toast.info { background: var(--info); color: white; }
+        @keyframes toastIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .app { padding: 1rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .fc { height: 230px; }
+            .fc-word { font-size: 1.5rem; }
+            .card-row { grid-template-columns: 1fr 1fr auto; font-size: 0.82rem; }
+            .card-row .mastery-badge { display: none; }
+            header h1 { font-size: 1.3rem; }
+            .mode-btn { font-size: 0.75rem; padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🃏 Wörterkärtchen-Trainer</h1>
+    <p>Französisch ↔ Deutsch — Intelligentes Lernkarteisystem</p>
+</header>
+
+<div class="app">
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('learn')">🎯 Lernen</button>
+        <button class="tab" onclick="switchTab('manage')">📝 Verwalten</button>
+        <button class="tab" onclick="switchTab('stats')">📊 Statistik</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: LERNEN -->
+    <!-- ========================================== -->
+    <div class="tab-panel active" id="panel-learn">
+
+        <!-- Direction -->
+        <div class="panel">
+            <h2>🔄 Lernrichtung</h2>
+            <div class="direction-bar">
+                <button class="dir-btn active" data-dir="fr-de" onclick="setDir(this)">🇫🇷 → 🇩🇪</button>
+                <button class="dir-btn" data-dir="de-fr" onclick="setDir(this)">🇩🇪 → 🇫🇷</button>
+                <button class="dir-btn" data-dir="mix" onclick="setDir(this)">🔀 Gemischt</button>
+            </div>
+
+            <h2>📋 Lernmodus</h2>
+            <div class="mode-bar" id="modeBar">
+                <button class="mode-btn active" data-mode="all" onclick="setMode(this)">
+                    <span class="mode-count" id="modeCountAll">0</span>
+                    Alle Kärtchen
+                </button>
+                <button class="mode-btn" data-mode="hard" onclick="setMode(this)">
+                    <span class="mode-count" id="modeCountHard">0</span>
+                    Schwierige
+                </button>
+                <button class="mode-btn" data-mode="unmastered" onclick="setMode(this)">
+                    <span class="mode-count" id="modeCountUnmastered">0</span>
+                    Nicht gemeistert
+                </button>
+                <button class="mode-btn" data-mode="mastered" onclick="setMode(this)">
+                    <span class="mode-count" id="modeCountMastered">0</span>
+                    ✅ Gemeistert
+                </button>
+            </div>
+        </div>
+
+        <!-- Stats & Progress -->
+        <div class="panel" id="sessionPanel" style="display:none;">
+            <div class="stats-row">
+                <div class="stat-box blue"><span class="num" id="sTotal">0</span><span class="lbl">Gesamt</span></div>
+                <div class="stat-box green"><span class="num" id="sCorrect">0</span><span class="lbl">Richtig</span></div>
+                <div class="stat-box red"><span class="num" id="sWrong">0</span><span class="lbl">Falsch</span></div>
+                <div class="stat-box yellow"><span class="num" id="sRemain">0</span><span class="lbl">Übrig</span></div>
+            </div>
+            <div class="progress-text" id="progressText">Karte 0 von 0</div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+            <!-- Flashcard -->
+            <div id="fcArea">
+                <div class="fc-counter" id="fcCounter">1 / 10</div>
+                <div class="fc-wrapper">
+                    <div class="fc" id="fc" onclick="flip()">
+                        <div class="fc-face fc-front">
+                            <span class="fc-level" id="fcLevel">Stufe 0</span>
+                            <div class="fc-flag" id="fcFlagFront">🇫🇷 Französisch</div>
+                            <div class="fc-word" id="fcWordFront">—</div>
+                            <div class="fc-hint">Klicken zum Umdrehen</div>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <div class="fc-flag" id="fcFlagBack">🇩🇪 Deutsch</div>
+                            <div class="fc-word" id="fcWordBack">—</div>
+                            <div class="fc-hint">Wie gut wusstest du es?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-actions">
+                    <button class="btn btn-danger" onclick="answer(false)">✗ Wusste ich nicht</button>
+                    <button class="btn btn-success" onclick="answer(true)">✓ Gewusst!</button>
+                </div>
+                <div class="fc-nav">
+                    <button class="btn btn-ghost btn-sm" onclick="prevCard()">◀ Zurück</button>
+                    <button class="btn btn-ghost btn-sm" onclick="skipCard()">Überspringen ▶</button>
+                    <button class="btn btn-ghost btn-sm" onclick="shuffleDeck()">🔀 Mischen</button>
+                </div>
+            </div>
+
+            <!-- Completion -->
+            <div id="completionArea" style="display:none;">
+                <div class="completion">
+                    <div class="emoji" id="compEmoji">🎉</div>
+                    <h3 id="compTitle">Runde abgeschlossen!</h3>
+                    <p id="compText">Du hast alle Kärtchen durchgearbeitet.</p>
+                    <div class="stats-row" style="max-width:350px;margin:1rem auto;">
+                        <div class="stat-box green"><span class="num" id="compCorrect">0</span><span class="lbl">Richtig</span></div>
+                        <div class="stat-box red"><span class="num" id="compWrong">0</span><span class="lbl">Falsch</span></div>
+                    </div>
+                    <div class="btn-group" style="justify-content:center; margin-top:1rem;">
+                        <button class="btn btn-primary" onclick="startSession()">🔄 Nochmal (gleicher Modus)</button>
+                        <button class="btn btn-warning" onclick="startHardSession()">🔥 Nur Schwierige üben</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyLearn">
+            <div class="panel">
+                <div class="empty-state">
+                    <div class="emoji">📝</div>
+                    <h3>Noch keine Kärtchen vorhanden</h3>
+                    <p>Wechsle zum Tab «Verwalten» und füge deine ersten Wörterkärtchen hinzu!</p>
+                    <button class="btn btn-primary" onclick="switchTab('manage')">📝 Kärtchen erstellen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: VERWALTEN -->
+    <!-- ========================================== -->
+    <div class="tab-panel" id="panel-manage">
+
+        <!-- Add Card -->
+        <div class="panel">
+            <h2>➕ Neues Kärtchen</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>🇫🇷 Französisch</label>
+                    <input type="text" id="inputFr" placeholder="z.B. bonjour" onkeydown="if(event.key==='Enter')document.getElementById('inputDe').focus()">
+                </div>
+                <div class="form-group">
+                    <label>🇩🇪 Deutsch</label>
+                    <input type="text" id="inputDe" placeholder="z.B. Guten Tag" onkeydown="if(event.key==='Enter')addNewCard()">
+                </div>
+                <button class="btn btn-primary" onclick="addNewCard()" style="height:42px;">Hinzufügen</button>
+            </div>
+        </div>
+
+        <!-- Bulk Add -->
+        <div class="panel">
+            <h2>📋 Mehrere Kärtchen auf einmal</h2>
+            <p style="font-size:0.85rem; color:var(--text-light); margin-bottom:0.8rem;">Ein Kärtchen pro Zeile: <code>französisch ; deutsch</code> (getrennt durch Semikolon)</p>
+            <textarea id="bulkInput" rows="5" style="width:100%; padding:0.7rem; border:2px solid var(--border); border-radius:var(--radius-sm); font-size:0.9rem; font-family:inherit; resize:vertical;" placeholder="bonjour ; Guten Tag&#10;merci ; Danke&#10;au revoir ; Auf Wiedersehen"></textarea>
+            <div style="margin-top:0.5rem;">
+                <button class="btn btn-primary btn-sm" onclick="bulkAdd()">Alle hinzufügen</button>
+            </div>
+        </div>
+
+        <!-- Import / Export -->
+        <div class="panel">
+            <h2>💾 Import & Export</h2>
+            <div class="btn-group">
+                <button class="btn btn-ghost" onclick="exportJSON()">📤 JSON Export</button>
+                <button class="btn btn-ghost" onclick="exportCSV()">📤 CSV Export</button>
+                <button class="btn btn-ghost" onclick="document.getElementById('fileImport').click()">📥 JSON Import</button>
+                <input type="file" id="fileImport" accept=".json" style="display:none" onchange="importJSON(event)">
+                <button class="btn btn-ghost" onclick="document.getElementById('csvImport').click()">📥 CSV Import</button>
+                <input type="file" id="csvImport" accept=".csv,.txt" style="display:none" onchange="importCSV(event)">
+                <button class="btn btn-danger btn-sm" onclick="resetAllProgress()">🔄 Fortschritt zurücksetzen</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteAll()">🗑️ Alle löschen</button>
+            </div>
+        </div>
+
+        <!-- Card List -->
+        <div class="panel">
+            <div class="list-header">
+                <h2 style="margin:0;">📚 Alle Kärtchen (<span id="totalCount">0</span>)</h2>
+                <div class="btn-group">
+                    <button class="btn btn-ghost btn-sm" onclick="sortList('alpha')">A-Z</button>
+                    <button class="btn btn-ghost btn-sm" onclick="sortList('mastery')">Nach Stufe</button>
+                    <button class="btn btn-ghost btn-sm" onclick="sortList('hard')">Schwierigste zuerst</button>
+                </div>
+            </div>
+            <input type="text" class="search-input" id="listSearch" placeholder="🔍 Suchen..." oninput="renderList()">
+            <div id="cardListEl"></div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: STATISTIK -->
+    <!-- ========================================== -->
+    <div class="tab-panel" id="panel-stats">
+        <div class="panel">
+            <h2>📊 Gesamtstatistik</h2>
+            <div class="stats-row">
+                <div class="stat-box blue"><span class="num" id="gTotal">0</span><span class="lbl">Gesamt</span></div>
+                <div class="stat-box green"><span class="num" id="gMastered">0</span><span class="lbl">Gemeistert</span></div>
+                <div class="stat-box yellow"><span class="num" id="gLearning">0</span><span class="lbl">Am Lernen</span></div>
+                <div class="stat-box red"><span class="num" id="gHard">0</span><span class="lbl">Schwierig</span></div>
+            </div>
+
+            <h3 style="margin:1rem 0 0.5rem; font-size:1rem;">Meisterungsstufen</h3>
+            <p style="font-size:0.85rem; color:var(--text-light); margin-bottom:0.8rem;">
+                Ein Kärtchen steigt eine Stufe auf, wenn du es richtig beantwortest. Bei einer falschen Antwort fällt es eine Stufe zurück. Ab <strong>Stufe 3</strong> gilt es als «gemeistert».
+            </p>
+            <div id="masteryBars"></div>
+
+            <h3 style="margin:1.5rem 0 0.5rem; font-size:1rem;">🏆 Fortschritt</h3>
+            <div class="progress-track" style="height:20px;">
+                <div class="progress-fill" id="globalProgress" style="width:0%; background: linear-gradient(90deg, #10b981, #34d399);"></div>
+            </div>
+            <p style="text-align:center; font-weight:700; color:var(--success);" id="globalPct">0% gemeistert</p>
+        </div>
+
+        <div class="panel">
+            <h2>📈 Lernverlauf</h2>
+            <div id="historyList" style="max-height:300px; overflow-y:auto;"></div>
+            <div style="margin-top:0.8rem;">
+                <button class="btn btn-ghost btn-sm" onclick="clearHistory()">🗑️ Verlauf löschen</button>
+            </div>
+        </div>
+    </div>
+
+</div> <!-- end app -->
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ============================================================
+// DATA LAYER
+// ============================================================
+const STORAGE_KEY = 'fc_trainer_cards';
+const HISTORY_KEY = 'fc_trainer_history';
+const MASTERY_THRESHOLD = 3; // ab Stufe 3 = gemeistert
+
+function loadCards() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+}
+function saveCards(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+function loadHistory() {
+    try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }
+    catch { return []; }
+}
+function saveHistory(data) {
+    // keep last 50
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(data.slice(-50)));
+}
+
+let allCards = loadCards();
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(name) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    document.querySelector(`.tab[onclick*="${name}"]`).classList.add('active');
+    if (name === 'manage') renderList();
+    if (name === 'stats') renderStats();
+    if (name === 'learn') refreshLearn();
+}
+
+// ============================================================
+// MANAGE TAB
+// ============================================================
+function addNewCard() {
+    const fr = document.getElementById('inputFr').value.trim();
+    const de = document.getElementById('inputDe').value.trim();
+    if (!fr || !de) { toast('Bitte beide Felder ausfüllen!', 'warning'); return; }
+    if (allCards.some(c => c.fr.toLowerCase() === fr.toLowerCase() && c.de.toLowerCase() === de.toLowerCase())) {
+        toast('Dieses Kärtchen existiert bereits!', 'warning'); return;
+    }
+    allCards.push({ fr, de, level: 0, correct: 0, wrong: 0, streak: 0 });
+    saveCards(allCards);
+    document.getElementById('inputFr').value = '';
+    document.getElementById('inputDe').value = '';
+    document.getElementById('inputFr').focus();
+    toast('✓ ' + fr + ' — ' + de, 'success');
+    renderList();
+    refreshLearn();
+}
+
+function bulkAdd() {
+    const lines = document.getElementById('bulkInput').value.split('\n').filter(l => l.trim());
+    let added = 0;
+    lines.forEach(line => {
+        const parts = line.split(';').map(s => s.trim());
+        if (parts.length >= 2 && parts[0] && parts[1]) {
+            if (!allCards.some(c => c.fr.toLowerCase() === parts[0].toLowerCase() && c.de.toLowerCase() === parts[1].toLowerCase())) {
+                allCards.push({ fr: parts[0], de: parts[1], level: 0, correct: 0, wrong: 0, streak: 0 });
+                added++;
+            }
+        }
+    });
+    saveCards(allCards);
+    document.getElementById('bulkInput').value = '';
+    toast(added + ' Kärtchen hinzugefügt!', 'success');
+    renderList();
+    refreshLearn();
+}
+
+function deleteCard(idx) {
+    allCards.splice(idx, 1);
+    saveCards(allCards);
+    renderList();
+    refreshLearn();
+}
+
+function deleteAll() {
+    if (!allCards.length) return;
+    if (!confirm('Wirklich ALLE ' + allCards.length + ' Kärtchen unwiderruflich löschen?')) return;
+    allCards = [];
+    saveCards(allCards);
+    renderList();
+    refreshLearn();
+    toast('Alle Kärtchen gelöscht.', 'info');
+}
+
+function resetAllProgress() {
+    if (!confirm('Fortschritt aller Kärtchen zurücksetzen? Die Kärtchen bleiben erhalten.')) return;
+    allCards.forEach(c => { c.level = 0; c.correct = 0; c.wrong = 0; c.streak = 0; });
+    saveCards(allCards);
+    renderList();
+    refreshLearn();
+    toast('Fortschritt zurückgesetzt.', 'info');
+}
+
+let listSort = 'alpha';
+function sortList(by) { listSort = by; renderList(); }
+
+function renderList() {
+    const el = document.getElementById('cardListEl');
+    const search = (document.getElementById('listSearch')?.value || '').toLowerCase();
+    document.getElementById('totalCount').textContent = allCards.length;
+
+    let filtered = allCards.map((c, i) => ({ ...c, _idx: i }));
+    if (search) filtered = filtered.filter(c => (c.fr + c.de).toLowerCase().includes(search));
+
+    if (listSort === 'alpha') filtered.sort((a, b) => a.fr.localeCompare(b.fr));
+    else if (listSort === 'mastery') filtered.sort((a, b) => a.level - b.level);
+    else if (listSort === 'hard') filtered.sort((a, b) => (b.wrong - b.correct) - (a.wrong - a.correct));
+
+    if (!filtered.length) {
+        el.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-light);">Keine Kärtchen gefunden.</div>';
+        return;
+    }
+
+    el.innerHTML = filtered.map(c => {
+        const ml = masteryLabel(c.level);
+        return `<div class="card-row">
+            <span class="card-fr">${esc(c.fr)}</span>
+            <span class="card-de">${esc(c.de)}</span>
+            <span class="mastery-badge mastery-${Math.min(c.level, 3)}">${ml}</span>
+            <button class="btn btn-danger btn-sm" onclick="deleteCard(${c._idx})" title="Löschen">✗</button>
+        </div>`;
+    }).join('');
+}
+
+function masteryLabel(level) {
+    if (level >= 3) return '✅ Gemeistert';
+    if (level === 2) return '📘 Stufe 2';
+    if (level === 1) return '📙 Stufe 1';
+    return '🔴 Neu';
+}
+
+// ============================================================
+// LEARN TAB
+// ============================================================
+let direction = 'fr-de';
+let mode = 'all';
+let deck = [];
+let deckIdx = 0;
+let sesCorrect = 0;
+let sesWrong = 0;
+let sesAnswered = new Set();
+let currentShowFrFirst = true;
+
+function setDir(btn) {
+    direction = btn.dataset.dir;
+    document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    startSession();
+}
+
+function setMode(btn) {
+    mode = btn.dataset.mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    startSession();
+}
+
+function refreshLearn() {
+    updateModeCounts();
+    if (deck.length > 0 && allCards.length > 0) {
+        // rebuild deck
+    } else {
+        startSession();
+    }
+}
+
+function updateModeCounts() {
+    document.getElementById('modeCountAll').textContent = allCards.length;
+    document.getElementById('modeCountHard').textContent = allCards.filter(c => c.level < MASTERY_THRESHOLD && c.wrong > 0).length;
+    document.getElementById('modeCountUnmastered').textContent = allCards.filter(c => c.level < MASTERY_THRESHOLD).length;
+    document.getElementById('modeCountMastered').textContent = allCards.filter(c => c.level >= MASTERY_THRESHOLD).length;
+}
+
+function getDeck() {
+    let pool;
+    if (mode === 'all') pool = [...allCards];
+    else if (mode === 'hard') pool = allCards.filter(c => c.level < MASTERY_THRESHOLD && c.wrong > 0);
+    else if (mode === 'unmastered') pool = allCards.filter(c => c.level < MASTERY_THRESHOLD);
+    else if (mode === 'mastered') pool = allCards.filter(c => c.level >= MASTERY_THRESHOLD);
+    else pool = [...allCards];
+    return pool;
+}
+
+function startSession() {
+    updateModeCounts();
+    deck = getDeck();
+    shuffle(deck);
+    deckIdx = 0;
+    sesCorrect = 0;
+    sesWrong = 0;
+    sesAnswered = new Set();
+
+    const empty = document.getElementById('emptyLearn');
+    const session = document.getElementById('sessionPanel');
+    const fcArea = document.getElementById('fcArea');
+    const compArea = document.getElementById('completionArea');
+
+    if (allCards.length === 0) {
+        empty.style.display = 'block';
+        session.style.display = 'none';
+        return;
+    }
+    empty.style.display = 'none';
+    session.style.display = 'block';
+
+    if (deck.length === 0) {
+        fcArea.style.display = 'none';
+        compArea.style.display = 'block';
+        document.getElementById('compEmoji').textContent = mode === 'mastered' ? '🏆' : '✅';
+        document.getElementById('compTitle').textContent = mode === 'hard' ? 'Keine schwierigen Kärtchen!' : mode === 'unmastered' ? 'Alle gemeistert! 🎉' : 'Keine Kärtchen in diesem Modus.';
+        document.getElementById('compText').textContent = mode === 'unmastered' ? 'Du hast alle Wörter gemeistert! Fantastisch!' : 'Wechsle den Modus oder füge neue Kärtchen hinzu.';
+        document.getElementById('compCorrect').textContent = '—';
+        document.getElementById('compWrong').textContent = '—';
+        return;
+    }
+
+    fcArea.style.display = 'block';
+    compArea.style.display = 'none';
+    showCard();
+    updateSessionUI();
+}
+
+function startHardSession() {
+    mode = 'hard';
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === 'hard'));
+    startSession();
+}
+
+function showCard() {
+    if (deckIdx >= deck.length) {
+        finishSession();
+        return;
+    }
+    const card = deck[deckIdx];
+    const fc = document.getElementById('fc');
+    fc.classList.remove('flipped');
+
+    // Decide direction
+    if (direction === 'fr-de') currentShowFrFirst = true;
+    else if (direction === 'de-fr') currentShowFrFirst = false;
+    else currentShowFrFirst = Math.random() > 0.5;
+
+    if (currentShowFrFirst) {
+        document.getElementById('fcFlagFront').textContent = '🇫🇷 Französisch';
+        document.getElementById('fcWordFront').textContent = card.fr;
+        document.getElementById('fcFlagBack').textContent = '🇩🇪 Deutsch';
+        document.getElementById('fcWordBack').textContent = card.de;
+    } else {
+        document.getElementById('fcFlagFront').textContent = '🇩🇪 Deutsch';
+        document.getElementById('fcWordFront').textContent = card.de;
+        document.getElementById('fcFlagBack').textContent = '🇫🇷 Französisch';
+        document.getElementById('fcWordBack').textContent = card.fr;
+    }
+
+    document.getElementById('fcLevel').textContent = 'Stufe ' + card.level;
+    document.getElementById('fcCounter').textContent = (deckIdx + 1) + ' / ' + deck.length;
+    updateSessionUI();
+}
+
+function flip() {
+    document.getElementById('fc').classList.toggle('flipped');
+}
+
+function answer(correct) {
+    if (deckIdx >= deck.length) return;
+    const card = deck[deckIdx];
+
+    // Find in allCards
+    const orig = allCards.find(c => c.fr === card.fr && c.de === card.de);
+    if (orig) {
+        if (correct) {
+            orig.correct = (orig.correct || 0) + 1;
+            orig.streak = (orig.streak || 0) + 1;
+            orig.level = Math.min((orig.level || 0) + 1, 5);
+        } else {
+            orig.wrong = (orig.wrong || 0) + 1;
+            orig.streak = 0;
+            orig.level = Math.max((orig.level || 0) - 1, 0);
+        }
+        // sync deck card
+        card.level = orig.level;
+        card.correct = orig.correct;
+        card.wrong = orig.wrong;
+        card.streak = orig.streak;
+    }
+
+    if (correct) sesCorrect++;
+    else sesWrong++;
+    sesAnswered.add(deckIdx);
+
+    saveCards(allCards);
+    updateModeCounts();
+
+    deckIdx++;
+    showCard();
+}
+
+function skipCard() {
+    if (deckIdx >= deck.length) return;
+    deckIdx++;
+    showCard();
+}
+
+function prevCard() {
+    if (deckIdx <= 0) return;
+    deckIdx--;
+    showCard();
+}
+
+function shuffleDeck() {
+    shuffle(deck);
+    deckIdx = 0;
+    sesCorrect = 0;
+    sesWrong = 0;
+    sesAnswered = new Set();
+    showCard();
+    toast('🔀 Karten gemischt!', 'info');
+}
+
+function finishSession() {
+    document.getElementById('fcArea').style.display = 'none';
+    document.getElementById('completionArea').style.display = 'block';
+
+    const pct = deck.length > 0 ? Math.round(sesCorrect / deck.length * 100) : 0;
+    document.getElementById('compCorrect').textContent = sesCorrect;
+    document.getElementById('compWrong').textContent = sesWrong;
+
+    if (pct === 100) {
+        document.getElementById('compEmoji').textContent = '🏆';
+        document.getElementById('compTitle').textContent = 'Perfekt! 100% richtig!';
+        document.getElementById('compText').textContent = 'Unglaublich — du hast alle Kärtchen gewusst!';
+    } else if (pct >= 80) {
+        document.getElementById('compEmoji').textContent = '🎉';
+        document.getElementById('compTitle').textContent = 'Sehr gut! ' + pct + '% richtig!';
+        document.getElementById('compText').textContent = 'Nur noch wenige Wörter brauchen Übung.';
+    } else if (pct >= 50) {
+        document.getElementById('compEmoji').textContent = '💪';
+        document.getElementById('compTitle').textContent = pct + '% richtig — weiter so!';
+        document.getElementById('compText').textContent = 'Übe die schwierigen Wörter nochmals.';
+    } else {
+        document.getElementById('compEmoji').textContent = '📚';
+        document.getElementById('compTitle').textContent = pct + '% — Übung macht den Meister!';
+        document.getElementById('compText').textContent = 'Wiederhole die Kärtchen regelmässig, dann wird es besser!';
+    }
+
+    // Save to history
+    const hist = loadHistory();
+    hist.push({
+        date: new Date().toLocaleString('de-CH'),
+        mode,
+        direction,
+        total: deck.length,
+        correct: sesCorrect,
+        wrong: sesWrong,
+        pct
+    });
+    saveHistory(hist);
+
+    updateSessionUI();
+}
+
+function updateSessionUI() {
+    document.getElementById('sTotal').textContent = deck.length;
+    document.getElementById('sCorrect').textContent = sesCorrect;
+    document.getElementById('sWrong').textContent = sesWrong;
+    document.getElementById('sRemain').textContent = Math.max(0, deck.length - sesCorrect - sesWrong);
+
+    const answered = sesCorrect + sesWrong;
+    const pct = deck.length > 0 ? Math.round(answered / deck.length * 100) : 0;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = `Karte ${Math.min(deckIdx + 1, deck.length)} von ${deck.length} — ${pct}% bearbeitet`;
+}
+
+// ============================================================
+// STATS TAB
+// ============================================================
+function renderStats() {
+    updateModeCounts();
+    const total = allCards.length;
+    const mastered = allCards.filter(c => c.level >= MASTERY_THRESHOLD).length;
+    const learning = allCards.filter(c => c.level > 0 && c.level < MASTERY_THRESHOLD).length;
+    const hard = allCards.filter(c => c.level === 0 && c.wrong > 0).length;
+
+    document.getElementById('gTotal').textContent = total;
+    document.getElementById('gMastered').textContent = mastered;
+    document.getElementById('gLearning').textContent = learning;
+    document.getElementById('gHard').textContent = hard;
+
+    const pct = total > 0 ? Math.round(mastered / total * 100) : 0;
+    document.getElementById('globalProgress').style.width = pct + '%';
+    document.getElementById('globalPct').textContent = pct + '% gemeistert (' + mastered + ' von ' + total + ')';
+
+    // Mastery bars
+    const levels = [0, 1, 2, 3, 4, 5];
+    const counts = levels.map(l => allCards.filter(c => c.level === l).length);
+    const maxCount = Math.max(...counts, 1);
+    const colors = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981', '#059669', '#047857'];
+    const labels = ['Stufe 0 (Neu)', 'Stufe 1', 'Stufe 2', 'Stufe 3 ✅', 'Stufe 4 ✅', 'Stufe 5 ✅'];
+
+    document.getElementById('masteryBars').innerHTML = levels.map((l, i) => {
+        const w = total > 0 ? Math.max(2, counts[i] / maxCount * 100) : 2;
+        return `<div style="display:flex;align-items:center;gap:0.8rem;margin:0.4rem 0;">
+            <span style="width:110px;font-size:0.82rem;font-weight:600;color:${colors[i]};">${labels[i]}</span>
+            <div style="flex:1;background:#e5e7eb;border-radius:8px;height:22px;overflow:hidden;">
+                <div style="width:${w}%;height:100%;background:${colors[i]};border-radius:8px;transition:width 0.5s;"></div>
+            </div>
+            <span style="font-weight:700;font-size:0.9rem;width:30px;text-align:right;">${counts[i]}</span>
+        </div>`;
+    }).join('');
+
+    // History
+    const hist = loadHistory();
+    const hEl = document.getElementById('historyList');
+    if (hist.length === 0) {
+        hEl.innerHTML = '<div style="text-align:center;padding:1.5rem;color:var(--text-light);">Noch kein Lernverlauf vorhanden.</div>';
+    } else {
+        hEl.innerHTML = hist.slice().reverse().map(h => {
+            const modeLabel = { all: 'Alle', hard: 'Schwierige', unmastered: 'Nicht gemeistert', mastered: 'Gemeistert' }[h.mode] || h.mode;
+            const dirLabel = { 'fr-de': '🇫🇷→🇩🇪', 'de-fr': '🇩🇪→🇫🇷', mix: '🔀' }[h.direction] || h.direction;
+            return `<div style="padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.85rem;display:flex;justify-content:space-between;align-items:center;">
+                <span><strong>${h.date}</strong> — ${modeLabel} ${dirLabel}</span>
+                <span style="font-weight:700;color:${h.pct >= 80 ? 'var(--success)' : h.pct >= 50 ? 'var(--warning)' : 'var(--danger)'};">${h.pct}% (${h.correct}/${h.total})</span>
+            </div>`;
+        }).join('');
+    }
+}
+
+function clearHistory() {
+    if (!confirm('Lernverlauf löschen?')) return;
+    saveHistory([]);
+    renderStats();
+    toast('Verlauf gelöscht.', 'info');
+}
+
+// ============================================================
+// IMPORT / EXPORT
+// ============================================================
+function exportJSON() {
+    if (!allCards.length) { toast('Keine Kärtchen.', 'warning'); return; }
+    download('woerterkartchen.json', JSON.stringify(allCards, null, 2), 'application/json');
+}
+
+function exportCSV() {
+    if (!allCards.length) { toast('Keine Kärtchen.', 'warning'); return; }
+    let csv = 'Französisch;Deutsch;Stufe;Richtig;Falsch\n';
+    allCards.forEach(c => {
+        csv += `"${c.fr}";"${c.de}";${c.level||0};${c.correct||0};${c.wrong||0}\n`;
+    });
+    download('woerterkartchen.csv', '\ufeff' + csv, 'text/csv;charset=utf-8');
+}
+
+function importJSON(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = function(ev) {
+        try {
+            const data = JSON.parse(ev.target.result);
+            if (!Array.isArray(data)) throw 0;
+            let added = 0;
+            data.forEach(c => {
+                if (c.fr && c.de && !allCards.some(x => x.fr.toLowerCase() === c.fr.toLowerCase() && x.de.toLowerCase() === c.de.toLowerCase())) {
+                    allCards.push({ fr: c.fr, de: c.de, level: c.level||0, correct: c.correct||0, wrong: c.wrong||0, streak: c.streak||0 });
+                    added++;
+                }
+            });
+            saveCards(allCards);
+            renderList();
+            refreshLearn();
+            toast(added + ' Kärtchen importiert!', 'success');
+        } catch { toast('Ungültige Datei!', 'warning'); }
+    };
+    r.readAsText(file);
+    e.target.value = '';
+}
+
+function importCSV(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = function(ev) {
+        const lines = ev.target.result.split('\n').filter(l => l.trim());
+        let added = 0;
+        // skip header if present
+        const start = lines[0].toLowerCase().includes('franz') || lines[0].toLowerCase().includes('french') ? 1 : 0;
+        for (let i = start; i < lines.length; i++) {
+            const parts = lines[i].split(';').map(s => s.trim().replace(/^"|"$/g, ''));
+            if (parts.length >= 2 && parts[0] && parts[1]) {
+                if (!allCards.some(x => x.fr.toLowerCase() === parts[0].toLowerCase() && x.de.toLowerCase() === parts[1].toLowerCase())) {
+                    allCards.push({ fr: parts[0], de: parts[1], level: parseInt(parts[2])||0, correct: parseInt(parts[3])||0, wrong: parseInt(parts[4])||0, streak: 0 });
+                    added++;
+                }
+            }
+        }
+        saveCards(allCards);
+        renderList();
+        refreshLearn();
+        toast(added + ' Kärtchen importiert!', 'success');
+    };
+    r.readAsText(file);
+    e.target.value = '';
+}
+
+function download(name, content, type) {
+    const blob = new Blob([content], { type });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+
+function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+}
+
+function toast(msg, type) {
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || 'info');
+    el.textContent = msg;
+    document.getElementById('toastContainer').appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; }, 2500);
+    setTimeout(() => el.remove(), 3000);
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener('keydown', function(e) {
+    const panel = document.getElementById('panel-learn');
+    if (!panel.classList.contains('active')) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+    else if (e.key === 'ArrowRight' || e.key === 'j') { answer(true); }
+    else if (e.key === 'ArrowLeft' || e.key === 'f') { answer(false); }
+    else if (e.key === 'ArrowUp') { prevCard(); }
+    else if (e.key === 'ArrowDown') { skipCard(); }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', function() {
+    renderList();
+    startSession();
+    renderStats();
+});
+</script>
+
+</body>
+</html>
